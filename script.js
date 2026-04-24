@@ -8,6 +8,8 @@ const popupEl = document.getElementById("popup");
 const popupTextEl = document.getElementById("popupText");
 const winnerMarqueeEl = document.getElementById("winnerMarquee");
 const winnerMarqueeTextEl = document.getElementById("winnerMarqueeText");
+const drawShowEl = document.getElementById("drawShow");
+const drawShowGridEl = document.getElementById("drawShowGrid");
 
 const winningLines = [
   [0, 1, 2],
@@ -57,6 +59,52 @@ function clearTimers() {
  */
 function clearConfetti() {
   confettiEl.replaceChildren();
+}
+
+/**
+ * Hide the draw celebration overlay.
+ */
+function hideDrawShow() {
+  drawShowEl?.classList.remove("is-visible");
+  drawShowEl?.setAttribute("aria-hidden", "true");
+  drawShowGridEl?.replaceChildren();
+}
+
+/**
+ * Show the draw celebration overlay: full-screen grid filled with alternating X/O.
+ */
+function showDrawShow() {
+  if (!drawShowEl || !drawShowGridEl) return;
+
+  drawShowEl.classList.add("is-visible");
+  drawShowEl.setAttribute("aria-hidden", "false");
+  drawShowGridEl.replaceChildren();
+
+  const cell = 64;
+  const cols = Math.max(6, Math.floor(window.innerWidth / cell));
+  const rows = Math.max(6, Math.ceil(window.innerHeight / cell));
+
+  drawShowGridEl.style.setProperty("--cols", String(cols));
+  drawShowGridEl.style.setProperty("--cell", `${cell}px`);
+
+  let i = 0;
+  for (let r = 0; r < rows; r += 1) {
+    for (let c = 0; c < cols; c += 1) {
+      const mark = (r + c) % 2 === 0 ? "X" : "O"; // checked pattern
+      const cellEl = document.createElement("div");
+      cellEl.className = "drawCell";
+      cellEl.style.setProperty("--hue", `${(i * 11) % 360}deg`);
+
+      const markEl = document.createElement("span");
+      markEl.className = "drawCell__mark";
+      markEl.textContent = mark;
+      markEl.style.setProperty("--dly", `${(i % 24) * 40}ms`);
+
+      cellEl.appendChild(markEl);
+      drawShowGridEl.appendChild(cellEl);
+      i += 1;
+    }
+  }
 }
 
 /**
@@ -237,6 +285,21 @@ function handleMove(index) {
   const isDraw = board.every((cell) => cell !== "");
   if (isDraw) {
     endGame("It's a draw!");
+    clearConfetti();
+    showDrawShow();
+    if (winnerMarqueeTextEl && winnerMarqueeEl) {
+      winnerMarqueeTextEl.textContent = "IT'S A DRAW!";
+      winnerMarqueeEl.classList.add("is-visible");
+      winnerMarqueeEl.setAttribute("aria-hidden", "false");
+    }
+    clearTimers();
+    clickToRestartEnabled = false;
+    enableClickToRestartTimeoutId = window.setTimeout(() => {
+      clickToRestartEnabled = true;
+    }, 250);
+    popupTimeoutId = window.setTimeout(() => {
+      startAutoNewGameCountdown();
+    }, 5000);
     return;
   }
 
@@ -252,6 +315,7 @@ function handleMove(index) {
 function resetGame() {
   clearTimers();
   clearConfetti();
+  hideDrawShow();
   hidePopup();
   hideWinnerMarquee();
   clickToRestartEnabled = false;
