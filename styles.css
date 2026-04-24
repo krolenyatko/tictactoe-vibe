@@ -111,26 +111,6 @@ body {
   }
 }
 
-.drawShow__text {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: clamp(22px, 3vw, 34px);
-  color: #f8fafc;
-  text-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.7),
-    0 0 14px rgba(251, 191, 36, 0.55),
-    0 0 26px rgba(96, 165, 250, 0.35);
-  animation: player-dance 700ms ease-in-out infinite, player-strobe 900ms linear infinite;
-  mix-blend-mode: screen;
-  opacity: 0.95;
-}
-
 .winnerMarquee {
   position: fixed;
   left: 0;
