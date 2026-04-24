@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-tac-toe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+    <h1 class="title">Tic-tac-toe</h1>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section class="arena" aria-label="Play area">
+        <div id="playerX" class="player" aria-hidden="true">X</div>
+
+        <div class="boardWrap" aria-label="Board area">
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <div id="winnerMarquee" class="winnerMarquee" aria-hidden="true">
+            <div class="winnerMarquee__track">
+                <div id="winnerMarqueeText" class="winnerMarquee__text">X WINS!</div>
+            </div>
+        </div>
+
+        <section class="board" aria-label="Tic-tac-toe board">
+            <button class="cell" type="button" aria-label="Cell 1" data-index="0"></button>
+            <button class="cell" type="button" aria-label="Cell 2" data-index="1"></button>
+            <button class="cell" type="button" aria-label="Cell 3" data-index="2"></button>
+            <button class="cell" type="button" aria-label="Cell 4" data-index="3"></button>
+            <button class="cell" type="button" aria-label="Cell 5" data-index="4"></button>
+            <button class="cell" type="button" aria-label="Cell 6" data-index="5"></button>
+            <button class="cell" type="button" aria-label="Cell 7" data-index="6"></button>
+            <button class="cell" type="button" aria-label="Cell 8" data-index="7"></button>
+            <button class="cell" type="button" aria-label="Cell 9" data-index="8"></button>
+        </section>
+        </div>
+
+        <div id="playerO" class="player" aria-hidden="true">O</div>
+    </section>
+
+    <div id="popup" class="popup" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="popupCard">
+            <div id="popupText" class="popupText">New game in 5 seconds</div>
+        </div>
+    </div>
+
+    <button id="restart" class="restart" type="button">Restart</button>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
