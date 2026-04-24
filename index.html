@@ -8,7 +8,7 @@
 </head>
 <body>
 <main class="app">
-    <h1 class="title">Tic-tac-toe</h1>
+    <h1 class="title">Tic-Tac-Toe</h1>
 
     <p id="status" class="status" role="status" aria-live="polite"></p>
 
@@ -17,6 +17,9 @@
 
         <div class="boardWrap" aria-label="Board area">
         <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <div id="drawShow" class="drawShow" aria-hidden="true">
+            <div class="drawShow__grid" id="drawShowGrid"></div>
+        </div>
         <div id="winnerMarquee" class="winnerMarquee" aria-hidden="true">
             <div class="winnerMarquee__track">
                 <div id="winnerMarqueeText" class="winnerMarquee__text">X WINS!</div>
